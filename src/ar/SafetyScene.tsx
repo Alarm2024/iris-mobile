@@ -14,7 +14,7 @@ export function SafetyScene({ sceneNavigator }: SceneProps) {
   const lines = [...factLines(card), ...card.activity.map((a) => `Recent · ${a}`), ...card.rules.map((r, i) => `${i + 1}. ${r}`)];
   return (
     <ViroARScene>
-      <ViroARPlaneSelector alignment="HorizontalUpward" minWidth={0.2} minHeight={0.2} maxPlanes={6} onPlaneSelected={onPlaced}>
+      <ViroARPlaneSelector alignment="HorizontalUpward" minWidth={0.2} minHeight={0.2} onPlaneSelected={onPlaced}>
         <ViroNode position={[0, 0.45, 0]} transformBehaviors={["billboardY"]}>
           <ViroFlexView width={0.8} height={0.8} style={{ flexDirection: "column", padding: 0.03, backgroundColor: "#140A2CE6" }}>
             <ViroText text={card.title} style={{ ...TEXT, flex: 0.14, fontSize: 18, fontWeight: "700", color: "#C9A7FF" }} />

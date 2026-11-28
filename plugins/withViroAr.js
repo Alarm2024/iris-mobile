@@ -37,7 +37,9 @@ const APP_DEPENDENCIES = `
     implementation 'androidx.media3:media3-exoplayer-dash:1.1.1'
     implementation 'androidx.media3:media3-exoplayer-hls:1.1.1'
     implementation 'androidx.media3:media3-exoplayer-smoothstreaming:1.1.1'
-    implementation 'com.google.protobuf.nano:protobuf-javanano:3.1.0'`;
+    implementation 'com.google.protobuf.nano:protobuf-javanano:3.1.0'
+    // Viro 3.x's bridge references the Geospatial classes (as in Viro's own install steps)
+    implementation 'com.google.android.gms:play-services-location:21.0.1'`;
 
 function addViroToAppGradle(gradle) {
   if (gradle.includes(MARK)) return gradle;
@@ -52,11 +54,17 @@ const PACKAGE_LINES = `
             val viroLoads = try { System.loadLibrary("viro_renderer"); true } catch (e: UnsatisfiedLinkError) { false }
             if (viroLoads) packages.add(com.viromedia.bridge.ReactViroPackage(com.viromedia.bridge.ReactViroPackage.ViroPlatform.AR))`;
 
+// SDK 58's template builds the list as `PackageList(this).packages.apply { ... }`; SDK 52's as
+// `val packages = PackageList(this).packages`. Both are handled; the code added is the same.
+const APPLY_LINES = PACKAGE_LINES.replace("packages.add(", "add(");
+
 function addViroToMainApplication(kotlin) {
   if (kotlin.includes(MARK)) return kotlin;
-  const anchor = /(\n\s*val packages = PackageList\(this\)\.packages)/;
-  if (!anchor.test(kotlin)) throw new Error("withViroAr: MainApplication.kt has no `val packages = PackageList(this).packages` line");
-  return kotlin.replace(anchor, `$1${PACKAGE_LINES}`);
+  const valAnchor = /(\n\s*val packages = PackageList\(this\)\.packages)/;
+  if (valAnchor.test(kotlin)) return kotlin.replace(valAnchor, `$1${PACKAGE_LINES}`);
+  const applyAnchor = /(PackageList\(this\)\.packages\.apply \{)/;
+  if (applyAnchor.test(kotlin)) return kotlin.replace(applyAnchor, `$1${APPLY_LINES}`);
+  throw new Error("withViroAr: MainApplication.kt has no `PackageList(this).packages` line to add to");
 }
 
 const OPTIONAL_FEATURES = [

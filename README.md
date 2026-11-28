@@ -20,8 +20,8 @@ Built in **October 2026**. Expo React Native with native **Mobile Wallet Adapter
 | Item | URL |
 |---|---|
 | APK release v0.1.0 | https://github.com/Alarm2024/iris-mobile/releases/download/v0.1.0/iris-desk-voice-v0.1.0.apk |
-| Pitch video | *(placeholder — add link when ready)* |
-| Demo video | *(placeholder — CI workflow `demo-video` uploads to the [demo-video release](https://github.com/Alarm2024/iris-mobile/releases/tag/demo-video))* |
+| Pitch video | https://youtu.be/8mVTWrI32zQ (unlisted) |
+| Demo video | https://youtu.be/fj_CTDCyNsc (unlisted) · CI screen recording (devnet, typed input): [demo-video release](https://github.com/Alarm2024/iris-mobile/releases/tag/demo-video) |
 
 ## Safety model
 
@@ -53,7 +53,7 @@ approval in the wallet app). A value that cannot be read says UNKNOWN and why.
   armeabi-v7a only. Elsewhere (no ARCore, an x86 emulator) the same card is shown
   flat, with the reason. "Read as text" shows it as plain text on any phone.
 - **Needs a development or release build** (not Expo Go).
-- `plugins/withViroAr.js` sets up ViroReact 2.43.0 for Android instead of the
+- `plugins/withViroAr.js` sets up ViroReact 3.3.0 for Android instead of the
   stock plugin, which would replace the manifest's `<queries>` and drop the
   speech-recognition entries voice input needs.
 

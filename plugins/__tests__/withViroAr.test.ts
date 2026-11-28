@@ -16,6 +16,19 @@ const MAIN_APP = `class MainApplication : Application(), ReactApplication {
           }
 }`;
 
+// Shape `expo prebuild` writes for SDK 58 (trimmed).
+const MAIN_APP_58 = `class MainApplication : Application(), ReactApplication {
+  override val reactHost: ReactHost by lazy {
+    ExpoReactHostFactory.getDefaultReactHost(
+      context = applicationContext,
+      packageList =
+        PackageList(this).packages.apply {
+          // add(MyReactNativePackage())
+        }
+    )
+  }
+}`;
+
 function manifest() {
   return {
     manifest: {
@@ -41,6 +54,7 @@ describe("Viro AR plugin", () => {
   it("adds the Viro dependencies after react-android", () => {
     const out = addViroToAppGradle(APP_GRADLE);
     expect(out.indexOf("implementation project(':viro_renderer')")).toBeGreaterThan(out.indexOf('implementation("com.facebook.react:react-android")'));
+    expect(out).toContain("implementation 'com.google.android.gms:play-services-location:21.0.1'");
     expect(addViroToAppGradle(out)).toBe(out);
     expect(() => addViroToAppGradle("dependencies {}")).toThrow(/react-android/);
   });
@@ -53,6 +67,16 @@ describe("Viro AR plugin", () => {
     expect(out).not.toMatch(/ViroPlatform\.(GVR|OVR_MOBILE)/);
     expect(out.indexOf("viroLoads")).toBeLessThan(out.indexOf("return packages"));
     expect(addViroToMainApplication(out)).toBe(out);
+  });
+
+  it("registers Viro in the SDK 58 packages.apply template", () => {
+    const out = addViroToMainApplication(MAIN_APP_58);
+    expect(out).toContain('System.loadLibrary("viro_renderer")');
+    expect(out).toContain("if (viroLoads) add(com.viromedia.bridge.ReactViroPackage(com.viromedia.bridge.ReactViroPackage.ViroPlatform.AR))");
+    expect(out.indexOf("viroLoads")).toBeGreaterThan(out.indexOf("packages.apply {"));
+    expect(out.indexOf("viroLoads")).toBeLessThan(out.indexOf("// add(MyReactNativePackage())"));
+    expect(addViroToMainApplication(out)).toBe(out);
+    expect(() => addViroToMainApplication("class A")).toThrow(/PackageList/);
   });
 
   it("adds the camera permission, makes Viro's hard requirements optional, and keeps <queries>", () => {

@@ -43,7 +43,7 @@ On a phone without ARCore, or a build without the AR engine (an x86 emulator), t
 ## How we built it
 
 - **Expo SDK 52** (React Native 0.76.9), Android, a development/release build (ViroReact does not run in Expo Go).
-- **ViroReact `@reactvision/react-viro` 2.43.0**: `ViroARSceneNavigator`, `ViroARScene`, `ViroARPlaneSelector` (horizontal surfaces, tap to place), `ViroNode` with a `billboardY` transform, `ViroFlexView` and `ViroText`. Its peer dependencies are exactly Expo ~52.0.43 and RN 0.76.9, so no SDK upgrade was needed.
+- **ViroReact `@reactvision/react-viro` 3.3.0**: `ViroARSceneNavigator`, `ViroARScene`, `ViroARPlaneSelector` (horizontal surfaces, tap to place), `ViroNode` with a `billboardY` transform, `ViroFlexView` and `ViroText`. Its peer dependencies are Expo >=58 <59 and RN >=0.88 <0.89, which the app uses.
 - **A small Expo config plugin of our own** (`plugins/withViroAr.js`) instead of the stock one, because the stock plugin replaces the manifest's `<queries>`, which would have dropped the speech-recognition queries that voice input needs. Ours links Viro's Android projects, adds only the camera permission, marks the camera, sensors and OpenGL ES 3 as optional, and registers Viro only where its ARM renderer loads.
 - **Solana**: `@solana/web3.js` reads (balance, recent signatures) on Devnet by default; sends go through **Mobile Wallet Adapter** to the user's wallet app.
 - **Tests**: the card's content (UNKNOWN cases, signs, rounding, at most three transactions) and the config plugin are unit-tested with Jest; CI type-checks, runs the tests, bundles the JS and builds the Android APK on every pull request.
@@ -100,7 +100,7 @@ Save stills as described in `docs/screenshots/README.md`.
 
 ## Draft social post (Wyndham publishes)
 
-> Built for #Ctrl+Space with @reactvision: Iris Desk Voice now stands a read-only safety card on your table in AR. Network, short address, balance, last three transactions, and the three rules that stop most wallet losses, before you send anything. Expo SDK 52 + ViroReact 2.43, Devnet by default, camera only. Code: https://github.com/Alarm2024/iris-mobile
+> Built for #Ctrl+Space with @reactvision: Iris Desk Voice now stands a read-only safety card on your table in AR. Network, short address, balance, last three transactions, and the three rules that stop most wallet losses, before you send anything. Expo SDK 58 + ViroReact 3.3, Devnet by default, camera only. Code: https://github.com/Alarm2024/iris-mobile
 
 ## Wyndham must do by hand
 
