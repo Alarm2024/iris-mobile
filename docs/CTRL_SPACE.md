@@ -42,7 +42,7 @@ On a phone without ARCore, or a build without the AR engine (an x86 emulator), t
 
 ## How we built it
 
-- **Expo SDK 52** (React Native 0.76.9), Android, a development/release build (ViroReact does not run in Expo Go).
+- **Expo SDK 58** (React Native 0.88.1), Android, a development/release build (ViroReact does not run in Expo Go).
 - **ViroReact `@reactvision/react-viro` 3.3.0**: `ViroARSceneNavigator`, `ViroARScene`, `ViroARPlaneSelector` (horizontal surfaces, tap to place), `ViroNode` with a `billboardY` transform, `ViroFlexView` and `ViroText`. Its peer dependencies are Expo >=58 <59 and RN >=0.88 <0.89, which the app uses.
 - **A small Expo config plugin of our own** (`plugins/withViroAr.js`) instead of the stock one, because the stock plugin replaces the manifest's `<queries>`, which would have dropped the speech-recognition queries that voice input needs. Ours links Viro's Android projects, adds only the camera permission, marks the camera, sensors and OpenGL ES 3 as optional, and registers Viro only where its ARM renderer loads.
 - **Solana**: `@solana/web3.js` reads (balance, recent signatures) on Devnet by default; sends go through **Mobile Wallet Adapter** to the user's wallet app.
